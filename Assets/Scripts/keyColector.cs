@@ -9,7 +9,7 @@ public class keyColector : MonoBehaviour
     public Image fillCircle;
     public float circleSpeed;
     public GameObject door;
-
+    public SaveManagerFirstScene SaveManager;
     private bool inTrigger;
 
     void OnTriggerEnter(Collider other)
@@ -44,6 +44,8 @@ public class keyColector : MonoBehaviour
             door.SetActive(true);
             fillCircle.fillAmount = 0;
             tipText.text = "";
+            SaveManager.FinishKeyCerkowPick();
+            SaveManager.SaveData();
         }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
